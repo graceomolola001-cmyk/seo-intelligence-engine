@@ -17,7 +17,7 @@ The live evaluation in `evaluate.py` measures hit rate and mean reciprocal rank 
 | Revision and withdrawal | Live rollback tests verified revision history, withdrawal, deduplication and stable passage IDs on identical re-ingest |
 | Data access | Direct anon table access and direct public/authenticated engine RPC access denied. Unauthenticated ingest and embedding routes returned 401 |
 | Live MCP | Initialization, tool listing, search, passage fetch and abstention passed over HTTPS with the ChatGPT origin allowed |
-| ChatGPT | A private plugin was created and the stored MCP configuration was verified. A tool call in a signed-in chat still requires account access |
+| ChatGPT | Signed-in ChatGPT Work successfully called `search` and `fetch` via HTTPS and cited the source. Native plugin tools were unavailable in the tested web composer |
 | Hosted refresh | GitHub Actions checked out the repo, authenticated with OIDC, refreshed the collection and passed the evaluation |
 
 The [passing GitHub Actions run](https://github.com/graceomolola001-cmyk/seo-intelligence-engine/actions/runs/47377887632) exercised the same job used by the twice-weekly schedule. The initially pinned checkout action could not fetch the repository's 64-character commit hash. The successful run initializes Git with the repository's object format and verifies the exact fetched commit.
@@ -27,3 +27,5 @@ Early answer tests surfaced two gaps. A canonicalization answer could select sen
 The Supabase organization is on the Free plan. The one-time bootstrap credential was revoked after the GitHub OIDC write path passed.
 
 The security review also removed unnecessary public and authenticated execution grants from the project's existing automatic-RLS event-trigger function. The automatic trigger remains enabled.
+
+In the signed-in Work test, `search` returned six results for `robots.txt noindex`. `fetch` returned passage `b2958f32-0b48-4891-a9c2-d0c6a2efb056`. Both requests returned HTTP 200. ChatGPT cited [Google Search Central's noindex documentation](https://developers.google.com/search/docs/crawling-indexing/block-indexing) and explained that Googlebot needs crawl access to see the directive. A separate database query confirmed the passage ID, source URL and relevant terms. The installed private plugin listing showed its MCP server and skill in the signed-in account. The plugin's launcher offered a desktop handoff. The web test verified direct MCP calls from Work.
