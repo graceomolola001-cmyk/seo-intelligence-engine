@@ -30,9 +30,11 @@ Open the [private SEO Intelligence Engine plugin](https://chatgpt.com/plugins/pl
 https://nviglxcxpcimjuroiwoj.supabase.co/functions/v1/seo-engine/mcp
 ```
 
-It publishes two read-only tools, `search` and `fetch`. Guided test prompt:
+It publishes two read-only tools, `search` and `fetch`. A signed-in ChatGPT Work conversation successfully called both tools over HTTPS and cited the retrieved source. The private plugin is visible on the account. Its native tools did not appear in the tested web composer.
 
-> Use SEO Intelligence Engine to research whether we should disallow a URL in robots.txt if we need Google to see its noindex tag. Fetch the relevant passage, show the article URL, and say what to check on graceomolola.com before recommending a change.
+Use this prompt in Work when the plugin tools are unavailable:
+
+> Use the SEO Intelligence Engine to answer my SEO question. In the Work runtime, call `https://nviglxcxpcimjuroiwoj.supabase.co/functions/v1/seo-engine/mcp` over HTTPS using JSON-RPC `tools/call`. Call `search` with `{"query":"MY SEO QUESTION"}`, then call `fetch` with `{"id":"PASSAGE ID"}` for the strongest result. Cite the original publisher URL and flag gaps in the evidence.
 
 See [verification](docs/test-results.md) for the latest recorded results.
 
