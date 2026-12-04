@@ -1,0 +1,20 @@
+[
+  {
+    "title": "How Google Search Works",
+    "publisher": "Google Search Central",
+    "source_url": "https://developers.google.com/search/docs/fundamentals/how-search-works",
+    "content": "Google Search operates through three stages: crawling, indexing and serving search results."
+  },
+  {
+    "title": "Crawl Budget Optimisation",
+    "publisher": "Search Engine Journal",
+    "source_url": "https://www.searchenginejournal.com/technical-seo/crawl-budget/",
+    "content": "Crawl budget optimisation helps search engines crawl websites efficiently by reducing unnecessary URLs and improving accessibility."
+  },
+  {
+    "title": "Google Search Technical Requirements",
+    "publisher": "Google Search Central",
+    "source_url": "https://developers.google.com/search/docs/essentials/technical",
+    "content": "Googlebot must be able to access a page. The page must return a successful HTTP response and contain indexable content."
+  }
+]
