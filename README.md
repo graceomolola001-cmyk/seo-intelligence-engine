@@ -24,7 +24,7 @@ Google Search Central is the active text source. Search Engine Journal, Search E
 
 ## ChatGPT
 
-The repository includes the [private plugin source](integrations/seo-intelligence-engine/). The remote MCP endpoint is:
+Open the [private SEO Intelligence Engine plugin](https://chatgpt.com/plugins/plugins_6b12ea715c088191a890d0b9a8fb7102) while signed into the owner account. The repository includes the [plugin source](integrations/seo-intelligence-engine/). The remote MCP endpoint is:
 
 ```text
 https://nviglxcxpcimjuroiwoj.supabase.co/functions/v1/seo-engine/mcp

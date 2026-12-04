@@ -20,7 +20,8 @@
     "docs/appearance/structured-data/intro-structured-data",
     "docs/appearance/core-web-vitals",
     "docs/monitor-debug/debugging-search-traffic-drops",
-    "docs/appearance/ai-features"
+    "docs/appearance/ai-features",
+    "docs/fundamentals/ai-optimization-guide"
   ],
   "reference_only": [
     {"publisher":"Search Engine Journal","title":"10 tips to optimize crawl budget for SEO","url":"https://www.searchenginejournal.com/technical-seo/crawl-budget/"},

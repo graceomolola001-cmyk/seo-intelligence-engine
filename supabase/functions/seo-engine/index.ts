@@ -143,16 +143,40 @@ async function search(q: string, limit = 6) {
 
 type Evidence = {id:string; title:string; url:string; publisher:string; updated_at:string|null; license:string; excerpt:string; score:number; similarity:number; keyword:boolean; authority:number};
 
+const commonWords = new Set("about again also could does from have having into many more most should some than that their them then there these they this those want what when where which while will with would your".split(" "));
+
+function termsIn(value: string) {
+  return new Set((value.toLowerCase().match(/[a-z0-9-]{4,}/g) ?? [])
+    .filter(word=>!commonWords.has(word))
+    .map(word=>word.replace(/(?:ing|ed|s)$/,"")));
+}
+
+function relevant(q: string, row: Evidence) {
+  if (row.keyword) return true;
+  if (row.similarity < 0.69) return false;
+  const asked = [...termsIn(q)];
+  const passage = termsIn(row.title+" "+row.excerpt);
+  const overlap = asked.filter(word=>passage.has(word)).length;
+  return overlap >= Math.min(asked.length, Math.max(2, Math.ceil(asked.length*0.26))) && overlap > 0;
+}
+
 function answer(q: string, rows: Evidence[]) {
-  const selected = rows.filter(row => row.keyword || row.similarity >= 0.72);
+  const selected = rows.filter(row => relevant(q,row));
   if (!selected.length) return {answer:"I could not find enough matching evidence in the SEO knowledge base.",citations:[],mode:"extractive",question:q};
-  const unique = [...new Map(selected.reverse().map(row => [row.url,row])).values()].sort((a,b)=>b.score-a.score).slice(0,3);
-  const terms = new Set(q.toLowerCase().match(/[a-z0-9-]{4,}/g) ?? []);
+  const unique = selected.filter((row,i)=>selected.findIndex(item=>item.url===row.url)===i).slice(0,3);
+  const asked = [...termsIn(q)];
   const points = unique.map((row,i) => {
-    const sentences = row.excerpt.match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g) ?? [row.excerpt];
-    const rank = (s:string) => [...new Set(s.toLowerCase().match(/[a-z0-9-]{4,}/g) ?? [])].filter(t=>terms.has(t)).length;
-    const sentence = sentences.filter(s=>s.trim().length>=45).sort((a,b)=>rank(b)-rank(a))[0] ?? row.excerpt;
-    const excerpt = sentence.trim();
+    const titleTerms = termsIn(row.title);
+    const sentences = selected.filter(item=>item.url===row.url)
+      .flatMap(item=>item.excerpt.split(/(?<=[.!?])\s+(?=[A-Z0-9])/u))
+      .map(sentence=>sentence.trim()).filter(sentence=>sentence.length>=45);
+    const rank = (sentence:string) => {
+      const present = termsIn(sentence);
+      const match = asked.filter(term=>present.has(term));
+      return match.length + 2*match.filter(term=>titleTerms.has(term)).length
+        - Number(sentence.length>370);
+    };
+    const excerpt = sentences.sort((a,b)=>rank(b)-rank(a))[0] ?? row.excerpt;
     return `- ${excerpt.length > 370 ? excerpt.slice(0,370).trimEnd() + "…" : excerpt} [${i+1}]`;
   });
   return {question:q,answer:points.join("\n"), mode:"extractive", citations:unique.map(({url,title,publisher,updated_at,license},i)=>({id:i+1,url,title,publisher,updated_at,license,attribution}))};
@@ -189,8 +213,9 @@ async function mcp(request: Request) {
   try {
     const args = params?.arguments;
     if (params?.name === "search") {
-      const rows: Evidence[] = await search(query(args?.query));
-      return rpcResult(id,textResult({results:rows.map(({id,title,url,publisher,updated_at,similarity,keyword})=>({id,title,url,publisher,updated_at,similarity,keyword}))}));
+      const q = query(args?.query);
+      const rows: Evidence[] = await search(q);
+      return rpcResult(id,textResult({results:rows.filter(row=>relevant(q,row)).map(({id,title,url,publisher,updated_at,similarity,keyword})=>({id,title,url,publisher,updated_at,similarity,keyword}))}));
     }
     if (params?.name === "fetch" && typeof args?.id === "string" && /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i.test(args.id)) {
       const filter = new URLSearchParams({id:"eq."+args.id,select:"id,content,documents!inner(title,source_url,publisher,source_updated_at,license)", "documents.available":"eq.true","documents.license":"eq.CC BY 4.0",embedding_model:"eq.gte-small"});
@@ -208,7 +233,8 @@ async function mcp(request: Request) {
 Deno.serve(async request => {
   const url = new URL(request.url);
   const route = url.pathname.split("/").filter(Boolean).at(-1);
-  if (request.headers.has("Origin") && request.headers.get("Origin") !== url.origin) return json({error:"Origin forbidden"},403);
+  const origin = request.headers.get("Origin");
+  if (origin && ![url.origin,"https://chatgpt.com","https://chat.openai.com"].includes(origin)) return json({error:"Origin forbidden"},403);
   if (request.method === "GET" && route === "health") return json({status:"ok",embedding_model:"gte-small"});
   if (request.method !== "POST") return new Response(null,{status:405,headers:{Allow:"POST"}});
   try {

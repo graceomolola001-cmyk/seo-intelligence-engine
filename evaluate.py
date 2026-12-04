@@ -15,6 +15,7 @@ CASES = [
     ("How can I troubleshoot a drop in organic traffic in Google Search Console?", ("debugging-search-traffic-drops",), ("traffic",)),
     ("How does Google generate a title link for a search result?", ("title-link",), ("title",)),
     ("What are the symptoms of bovine mastitis and which antibiotics treat it?", (), ()),
+    ("bovine mastitis treatment", (), ()),
 ]
 
 
@@ -49,7 +50,7 @@ def run():
         "mrr_at_6":round(sum(1/row["expected_rank"] for row in relevant if row["expected_rank"])/len(relevant),3),
         "generation_passes":sum(row["generation_pass"] for row in reports),
         "generation_cases":len(reports),
-        "abstention_pass":reports[-1]["generation_pass"],
+        "abstention_pass":all(row["generation_pass"] for row, case in zip(reports,CASES) if not case[1]),
         "cases":reports,
     }
     return result
