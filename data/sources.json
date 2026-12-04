@@ -1,0 +1,31 @@
+{
+  "licensed_paths": [
+    "docs/fundamentals/how-search-works",
+    "docs/essentials/technical",
+    "docs/crawling-indexing/block-indexing",
+    "docs/crawling-indexing/robots/intro",
+    "docs/crawling-indexing/robots-meta-tag",
+    "docs/crawling-indexing/consolidate-duplicate-urls",
+    "docs/crawling-indexing/canonicalization",
+    "docs/crawling-indexing/301-redirects",
+    "docs/crawling-indexing/site-move-with-url-changes",
+    "docs/crawling-indexing/sitemaps/overview",
+    "docs/crawling-indexing/sitemaps/build-sitemap",
+    "docs/crawling-indexing/large-site-managing-crawl-budget",
+    "docs/crawling-indexing/links-crawlable",
+    "docs/fundamentals/seo-starter-guide",
+    "docs/fundamentals/creating-helpful-content",
+    "docs/appearance/title-link",
+    "docs/appearance/snippet",
+    "docs/appearance/structured-data/intro-structured-data",
+    "docs/appearance/core-web-vitals",
+    "docs/monitor-debug/debugging-search-traffic-drops",
+    "docs/appearance/ai-features"
+  ],
+  "reference_only": [
+    {"publisher":"Search Engine Journal","title":"10 tips to optimize crawl budget for SEO","url":"https://www.searchenginejournal.com/technical-seo/crawl-budget/"},
+    {"publisher":"Search Engine Land","title":"Sitemap best practices for crawling and indexing","url":"https://searchengineland.com/guide/sitemap"},
+    {"publisher":"Ahrefs","title":"Internal links for SEO","url":"https://ahrefs.com/blog/internal-links-for-seo/"},
+    {"publisher":"Moz","title":"Canonicalization","url":"https://moz.com/learn/seo/canonicalization"}
+  ]
+}

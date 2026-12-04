@@ -1,2 +1,44 @@
-# seo-intelligence-engine
-A domain-specific Retrieval-Augmented Generation system for evidence-based SEO research, strategy, content creation and automation.
+# SEO Intelligence Engine
+
+Cloud RAG for technical SEO, research, strategy and writing for graceomolola.com. Python handles source policy, preprocessing, ingestion and evaluation. Supabase hosts Postgres, pgvector, GTE-small inference, a read-only MCP server and the evidence API. The HTTP answer endpoint produces source-linked extracts. ChatGPT uses MCP evidence to synthesize recommendations and write.
+
+## Try it
+
+Requires Python 3.10+ and internet access. The Python CLI uses the standard library.
+
+```bash
+python engine.py search "What signals help Google choose a canonical URL?"
+python engine.py answer "How should I redirect URLs during a domain migration?"
+python engine.py catalog
+python -m unittest discover -s tests -v
+python evaluate.py
+```
+
+The API base is [the Supabase Edge function](https://nviglxcxpcimjuroiwoj.supabase.co/functions/v1/seo-engine/health). Send JSON such as `{"query":"How do canonical URLs work?","limit":6}` to `POST /search` or `POST /answer`. The latter may abstain. The reference endpoints expose only public, licensed excerpts. Keep private site data out of search queries. Ingestion and embedding writes require verified GitHub identity or an expiring operator credential. See the [architecture](docs/architecture.md) for the trust boundaries and daily quota.
+
+## Knowledge updates
+
+[SEO knowledge refresh](.github/workflows/seo-refresh.yml) runs Tuesdays and Fridays at 03:23 UTC (04:23 WAT), on relevant changes to main, and on manual dispatch. The job uses GitHub-hosted runners and short-lived OpenID Connect credentials. Edit `data/sources.json` to add reviewed Google Search Central URLs. Run `python engine.py ingest --dry-run` to check eligibility and extraction from Codespaces.
+
+Google Search Central is the active text source. Search Engine Journal, Search Engine Land, Ahrefs and Moz are link-only references until reuse permission is established. The initial three starter summaries remain in `data/seo_documents.json` for continuity. The runtime uses reviewed, attributed passages from the publisher. See the [source policy](docs/architecture.md#source-policy).
+
+## ChatGPT
+
+The repository includes the [private plugin source](integrations/seo-intelligence-engine/). The remote MCP endpoint is:
+
+```text
+https://nviglxcxpcimjuroiwoj.supabase.co/functions/v1/seo-engine/mcp
+```
+
+It publishes two read-only tools, `search` and `fetch`. Guided test prompt:
+
+> Use SEO Intelligence Engine to research whether we should disallow a URL in robots.txt if we need Google to see its noindex tag. Fetch the relevant passage, show the article URL, and say what to check on graceomolola.com before recommending a change.
+
+See [verification](docs/test-results.md) for the latest recorded results.
+
+## Study the system
+
+- [Architecture and operations](docs/architecture.md)
+- [AI Engineering learning guide](docs/learning-guide.md)
+- [Engineering decision log](docs/decisions.md)
+- [Test results](docs/test-results.md)

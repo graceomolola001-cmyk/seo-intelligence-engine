@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "seo-intelligence-engine",
+  "version": "1.0.0",
+  "description": "Search and cite authoritative SEO evidence for graceomolola.com.",
+  "author": {"name": "Grace Omolola Odukoya"},
+  "extensions": {
+    "com.openai": {"interface": {
+      "displayName": "SEO Intelligence Engine",
+      "shortDescription": "Evidence for SEO decisions",
+      "longDescription": "Retrieve Google Search Central evidence for SEO strategy, technical audits, research and writing for graceomolola.com.",
+      "developerName": "Grace Omolola Odukoya",
+      "category": "Productivity",
+      "capabilities": [],
+      "defaultPrompt": "Use the SEO knowledge base to explain what I should verify when migrating a website to a new domain. Link to the source for each factual claim."
+    }}
+  }
+}

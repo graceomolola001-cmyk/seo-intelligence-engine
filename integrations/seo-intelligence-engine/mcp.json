@@ -1,0 +1,10 @@
+{
+  "$schema":"https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "seo-intelligence": {
+      "type":"streamable-http",
+      "url":"https://nviglxcxpcimjuroiwoj.supabase.co/functions/v1/seo-engine/mcp",
+      "extensions":{"com.openai":{"auth":{"type":"none"}}}
+    }
+  }
+}

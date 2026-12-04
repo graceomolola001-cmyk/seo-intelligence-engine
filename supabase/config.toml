@@ -1,0 +1,4 @@
+project_id = "seo-intelligence-engine"
+
+[functions.seo-engine]
+verify_jwt = false
